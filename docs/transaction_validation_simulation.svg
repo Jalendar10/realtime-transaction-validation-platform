@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <rect width="1200" height="560" fill="#f4f7fb"/>
+  <style>.box{fill:#fff;stroke:#1f4f7a;stroke-width:2;rx:8}.t{font:700 18px Arial;fill:#17202a}.s{font:13px Arial;fill:#536173}.a{stroke:#536173;stroke-width:2;marker-end:url(#m)}</style>
+  <defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#536173"/></marker></defs>
+  <rect class="box" x="40" y="70" width="160" height="86"/><text class="t" x="62" y="105">UI Input</text><text class="s" x="62" y="130">Transaction form</text>
+  <rect class="box" x="260" y="70" width="180" height="86"/><text class="t" x="285" y="105">API Gateway</text><text class="s" x="285" y="130">FastAPI + schema</text>
+  <rect class="box" x="500" y="70" width="180" height="86"/><text class="t" x="522" y="105">Feature Builder</text><text class="s" x="522" y="130">Redis profile cache</text>
+  <rect class="box" x="740" y="70" width="180" height="86"/><text class="t" x="768" y="105">Model Inference</text><text class="s" x="768" y="130">XGB/LGBM ensemble</text>
+  <rect class="box" x="980" y="70" width="180" height="86"/><text class="t" x="1006" y="105">Decision Engine</text><text class="s" x="1006" y="130">VALID/REVIEW/DECLINE</text>
+  <path class="a" d="M200 113 H260"/><path class="a" d="M440 113 H500"/><path class="a" d="M680 113 H740"/><path class="a" d="M920 113 H980"/>
+  <path class="a" d="M1070 156 V220 H120 V156"/><text class="s" x="500" y="215">sub-second response to UI</text>
+  <rect class="box" x="260" y="300" width="180" height="86"/><text class="t" x="292" y="335">Producer</text><text class="s" x="292" y="360">Async events</text>
+  <rect class="box" x="500" y="300" width="180" height="86"/><text class="t" x="548" y="335">Kafka</text><text class="s" x="522" y="360">raw/features/validated/audit</text>
+  <rect class="box" x="740" y="300" width="180" height="86"/><text class="t" x="774" y="335">Consumer</text><text class="s" x="774" y="360">Persistence worker</text>
+  <rect class="box" x="600" y="440" width="180" height="70"/><text class="t" x="635" y="474">MongoDB</text><text class="s" x="625" y="494">raw/enriched/docs</text>
+  <rect class="box" x="880" y="440" width="180" height="70"/><text class="t" x="920" y="474">Postgres</text><text class="s" x="905" y="494">normalized tables</text>
+  <path class="a" d="M1070 156 V343 H440"/><path class="a" d="M440 343 H500"/><path class="a" d="M680 343 H740"/><path class="a" d="M805 386 L705 440"/><path class="a" d="M855 386 L945 440"/>
+</svg>

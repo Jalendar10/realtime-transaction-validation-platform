@@ -1,0 +1,96 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file: .env
+    ports: ["8000:8000"]
+    depends_on: [kafka, redis, model-serving]
+  model-serving:
+    build:
+      context: .
+      dockerfile: model-serving/Dockerfile
+    env_file: .env
+    ports: ["8010:8010"]
+    volumes: ["./models:/app/models"]
+  producer-service:
+    build:
+      context: .
+      dockerfile: producer-service/Dockerfile
+    env_file: .env
+    ports: ["8001:8001"]
+    depends_on: [kafka]
+  consumer-service:
+    build:
+      context: .
+      dockerfile: consumer-service/Dockerfile
+    env_file: .env
+    depends_on: [kafka, mongodb, postgres]
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on: [zookeeper]
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.6.1
+    depends_on: [kafka]
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka:29092
+  mongodb:
+    image: mongo:7
+    ports: ["27017:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: transactions
+    volumes: ["./mongo/init_mongo.js:/docker-entrypoint-initdb.d/init_mongo.js:ro"]
+  postgres:
+    image: postgres:16
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: transactions
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes: ["./sql/init_postgres.sql:/docker-entrypoint-initdb.d/init_postgres.sql:ro"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: bash -c "airflow db migrate && airflow users create --username admin --firstname Local --lastname Admin --role Admin --email admin@example.com --password admin || true && airflow webserver"
+    ports: ["8080:8080"]
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////tmp/airflow.db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes: ["./airflow/dags:/opt/airflow/dags", "./data:/opt/airflow/data", "./models:/opt/airflow/models"]
+  airflow-scheduler:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: bash -c "airflow db migrate && airflow scheduler"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////tmp/airflow.db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes: ["./airflow/dags:/opt/airflow/dags", "./data:/opt/airflow/data", "./models:/opt/airflow/models"]
+  jupyter:
+    image: jupyter/scipy-notebook:python-3.11
+    ports: ["8888:8888"]
+    volumes: [".:/home/jovyan/work"]
+    command: start-notebook.py --NotebookApp.token=''

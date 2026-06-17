@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Transaction Validation</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Realtime Transaction Validation</h1>
+          <p>Sub-second synchronous risk decision with asynchronous Kafka audit and persistence.</p>
+        </div>
+        <div id="decisionBadge" class="badge neutral">READY</div>
+      </section>
+      <section class="flow">UI -> API -> Feature Builder -> Model -> Decision Engine -> Kafka -> MongoDB/Postgres</section>
+      <section class="grid">
+        <form id="txnForm" class="panel">
+          <h2>Transaction</h2>
+          <div id="fields"></div>
+          <button type="submit">Validate Transaction</button>
+        </form>
+        <section class="panel result">
+          <h2>Decision</h2>
+          <div class="score"><span id="riskScore">-</span><small>risk score</small></div>
+          <div id="latency">Latency: - ms</div>
+          <div id="reasons" class="chips"></div>
+          <h3>Request Payload</h3>
+          <pre id="requestPayload">{}</pre>
+          <h3>Response Payload</h3>
+          <pre id="responsePayload">{}</pre>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

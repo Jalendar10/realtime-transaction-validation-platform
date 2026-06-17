@@ -1,0 +1,22 @@
+{
+  "features": [
+    "amount",
+    "log_amount",
+    "high_amount_flag",
+    "very_high_amount_flag",
+    "transaction_hour",
+    "night_transaction_flag",
+    "merchant_risk_keyword_flag",
+    "high_risk_pincode_flag",
+    "missing_address_flag",
+    "missing_geo_flag",
+    "channel_hash",
+    "customer_hash",
+    "merchant_hash",
+    "city_state_hash",
+    "device_hash",
+    "currency_hash",
+    "merchant_category_hash",
+    "distance_from_customer_home_if_available"
+  ]
+}
